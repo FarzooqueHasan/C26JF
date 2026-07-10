@@ -10,4 +10,4 @@ dependencies = [
 ]
 
 [tool.vercel]
-entrypoint = "jotform_proxy:app"
+entrypoint = "app:app"

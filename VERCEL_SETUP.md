@@ -8,7 +8,10 @@ the server.
 
 Vercel uses these files during deployment:
 
-- `pyproject.toml` tells Vercel to load `jotform_proxy:app`.
+- `pyproject.toml` tells Vercel to load `app:app`.
+- `app.py` re-exports the FastAPI app from `jotform_proxy.py`.
+- `vercel.json` rewrites all routes to the Python FastAPI function.
+- `requirements.txt` gives Vercel an explicit dependency list.
 - `.python-version` pins Python to `3.12`.
 - `field_map.json` contains the JotForm form ID and question IDs.
 - `celestecon_registration.html` is served by the FastAPI root route.
