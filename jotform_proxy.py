@@ -12,13 +12,10 @@ can optionally send its own confirmation email.
 Run it:
     pip install fastapi uvicorn requests --break-system-packages
     export JOTFORM_API_KEY="your-api-key"
-    export JOTFORM_FORM_ID="from field_map.json (_form_id)"
     uvicorn jotform_proxy:app --reload --port 8000
 
-Then either:
-    - Serve celestecon_registration.html from this same app (see StaticFiles
-      mount below) so the page's fetch('/api/submit') hits this server directly, or
-    - Host the HTML elsewhere and set ALLOWED_ORIGINS so CORS permits it.
+The root route serves celestecon_registration.html from the same origin, so the
+page's fetch('/api/submit') works without exposing the JotForm API key.
 """
 
 import json
@@ -32,7 +29,6 @@ import requests
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 # ---------------------------------------------------------------------------
@@ -263,11 +259,3 @@ def registration_page():
     if not page.exists():
         raise HTTPException(404, "celestecon_registration.html not found.")
     return FileResponse(page)
-
-
-# Serve the registration page itself from the same origin so fetch('/api/submit')
-# just works with no CORS setup needed. Put celestecon_registration.html next to
-# this file (or change the path below) before deploying.
-static_dir = Path(__file__).parent
-if (static_dir / "celestecon_registration.html").exists():
-    app.mount("/", StaticFiles(directory=str(static_dir), html=True), name="static")

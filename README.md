@@ -73,6 +73,12 @@ re-validation; if you edit one, edit the other.
 5. Optional email receipt: set `SMTP_HOST` / `SMTP_USER` / `SMTP_PASS` /
    `SMTP_FROM` on the proxy (e.g. the Zoho SMTP already set up for aeross.org).
 
+## Deploy to Vercel
+
+See [`VERCEL_SETUP.md`](VERCEL_SETUP.md). In short, Vercel loads
+`jotform_proxy:app` from `pyproject.toml`; add `JOTFORM_API_KEY` in Vercel
+Project Settings and deploy from the GitHub repo.
+
 ## Known limitations
 
 - `provision_jotform.py` builds a reasonably-shaped form, but JotForm's API
