@@ -8,8 +8,8 @@ the server.
 
 Vercel uses these files during deployment:
 
-- `pyproject.toml` tells Vercel to load `app:app`.
-- `app.py` re-exports the FastAPI app from `jotform_proxy.py`.
+- `pyproject.toml` tells Vercel to load `api.index:app`.
+- `api/index.py` re-exports the FastAPI app from `jotform_proxy.py`.
 - `vercel.json` rewrites all routes to the Python FastAPI function.
 - `requirements.txt` gives Vercel an explicit dependency list.
 - `.python-version` pins Python to `3.12`.

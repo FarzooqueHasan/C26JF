@@ -76,7 +76,7 @@ re-validation; if you edit one, edit the other.
 ## Deploy to Vercel
 
 See [`VERCEL_SETUP.md`](VERCEL_SETUP.md). In short, Vercel loads
-`jotform_proxy:app` from `pyproject.toml`; add `JOTFORM_API_KEY` in Vercel
+`api.index:app` from `pyproject.toml`; add `JOTFORM_API_KEY` in Vercel
 Project Settings and deploy from the GitHub repo.
 
 ## Known limitations
