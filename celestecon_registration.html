@@ -25,6 +25,21 @@
     --font-sans:'IBM Plex Sans', 'Inter', system-ui, sans-serif;
     --font-mono:'IBM Plex Mono', 'JetBrains Mono', monospace;
   }
+  body.light{
+    --bg:#FAFAFA;
+    --surface:#FFFFFF;
+    --surface-2:#F5F5F5;
+    --border-sub:#E5E5E5;
+    --border:#D4D4D4;
+    --border-hover:#737373;
+    --text:#111111;
+    --secondary:#404040;
+    --muted:#737373;
+    --button:#111111;
+    --button-hover:#000000;
+    --error:#B42318;
+    --success:#047857;
+  }
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;}
   body{
@@ -46,7 +61,7 @@
     top:0;
     z-index:20;
     height:56px;
-    background:rgba(13,13,13,.94);
+    background:color-mix(in srgb, var(--bg) 94%, transparent);
     border-bottom:1px solid var(--border-sub);
     backdrop-filter:blur(10px);
   }
@@ -66,10 +81,32 @@
     font-weight:600;
     text-decoration:none;
   }
+  .nav-right{
+    display:flex;
+    align-items:center;
+    gap:18px;
+  }
   .nav-note{
     color:var(--muted);
     font-family:var(--font-mono);
     font-size:12px;
+  }
+  .theme-toggle{
+    border:1px solid var(--border);
+    border-radius:4px;
+    background:transparent;
+    color:var(--secondary);
+    cursor:pointer;
+    font-family:var(--font-mono);
+    font-size:12px;
+    line-height:1;
+    padding:8px 10px;
+    transition:background-color .15s, border-color .15s, color .15s;
+  }
+  .theme-toggle:hover{
+    border-color:var(--border-hover);
+    color:var(--text);
+    background:var(--surface);
   }
 
   .wrap{
@@ -275,7 +312,7 @@
   select:focus,
   textarea:focus{
     border-color:var(--text);
-    background:#101010;
+    background:var(--surface-2);
     box-shadow:none;
   }
   input.has-error,
@@ -732,6 +769,7 @@
       flex-direction:column-reverse;
     }
     .nav-note{display:none;}
+    .nav-right{gap:0;}
   }
 </style>
 </head>
@@ -740,7 +778,10 @@
 <nav class="topnav" aria-label="Primary">
   <div class="nav-inner">
     <a class="brand" href="#top">AEROSS</a>
-    <span class="nav-note">CelesteCon 2026 registration</span>
+    <div class="nav-right">
+      <span class="nav-note">CelesteCon 2026 registration</span>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">Light</button>
+    </div>
   </div>
 </nav>
 
@@ -907,6 +948,27 @@
   const MAX_TEAMS_PER_EVENT = 2;
   const state = { selected:new Set(), data:{} };
   const stepIds = ['s-school', 's-events', 's-teams', 's-review'];
+  const THEME_STORAGE_KEY = 'celestecon-theme';
+
+  function applyTheme(theme){
+    const isLight = theme === 'light';
+    const toggle = document.getElementById('theme-toggle');
+    document.body.classList.toggle('light', isLight);
+    toggle.textContent = isLight ? 'Dark' : 'Light';
+    toggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    toggle.setAttribute('aria-pressed', String(isLight));
+  }
+
+  function initTheme(){
+    let savedTheme = 'dark';
+    try { savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || savedTheme; } catch(e) {}
+    applyTheme(savedTheme);
+    document.getElementById('theme-toggle').addEventListener('click', ()=>{
+      const nextTheme = document.body.classList.contains('light') ? 'dark' : 'light';
+      try { localStorage.setItem(THEME_STORAGE_KEY, nextTheme); } catch(e) {}
+      applyTheme(nextTheme);
+    });
+  }
 
   function makeMember(){ return {name:'', cls:'', gender:''}; }
   function makeTeam(evId){
@@ -1352,6 +1414,7 @@
 
   window.CC = { toggleEvent, addTeam, removeTeam, addMember, removeMember, updateReview, submitForm, downloadJSON, copyJSON };
 
+  initTheme();
   renderEventGrid();
   renderTeamDetails();
   updateReview();
